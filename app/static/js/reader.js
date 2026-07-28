@@ -79,7 +79,8 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem('reader_font_size', size);
   }
 
-  // 3. Scroll Progress Bar
+  // 3. Scroll Progress Bar & Auto-save Reading Position
+  let scrollSaveTimeout;
   window.addEventListener('scroll', () => {
     const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
     if (totalHeight > 0) {
@@ -88,7 +89,28 @@ document.addEventListener('DOMContentLoaded', () => {
         scrollProgressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
       }
     }
+
+    clearTimeout(scrollSaveTimeout);
+    scrollSaveTimeout = setTimeout(() => {
+      if (bookId && window.scrollY > 0) {
+        localStorage.setItem(`reader_last_scroll_${bookId}`, window.scrollY);
+      }
+    }, 300);
   });
+
+  // Auto-resume reading position on load if saved
+  if (bookId) {
+    const savedScrollPos = localStorage.getItem(`reader_last_scroll_${bookId}`);
+    if (savedScrollPos) {
+      const scrollY = parseInt(savedScrollPos, 10);
+      if (scrollY > 50) {
+        setTimeout(() => {
+          window.scrollTo({ top: scrollY, behavior: 'smooth' });
+        }, 300);
+      }
+    }
+  }
+
 
   // 4. Generate Table of Contents (TOC) dynamically
   let tocItems = [];
