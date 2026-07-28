@@ -260,6 +260,21 @@ body {
   to { transform: rotate(360deg); }
 }
 
+/* PDF Queue Auto-processing Status Banner */
+.queue-status-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 2rem;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  box-shadow: var(--card-shadow);
+}
+
 /* Books Grid */
 .books-section-title {
   font-size: 1.5rem;
@@ -695,9 +710,6 @@ body {
   color: var(--accent-color);
 }
 
-.toc-item.h2 { padding-right: 1.5rem; font-size: 0.95em; }
-.toc-item.h3 { padding-right: 2.5rem; font-size: 0.9em; color: var(--text-secondary); }
-
 /* Bookmark item styling */
 .bookmark-item {
   display: flex;
@@ -718,3 +730,36 @@ body {
   font-size: 0.75rem;
   color: var(--text-muted);
 }
+
+/* TOC links - real internal anchors, styled to match previous JS-only items */
+.toc-item {
+  padding: 0;
+}
+
+.toc-link {
+  display: block;
+  padding: 0.75rem 0.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.toc-item.h2 .toc-link { padding-right: 1.5rem; font-size: 0.95em; }
+.toc-item.h3 .toc-link { padding-right: 2.5rem; font-size: 0.9em; color: var(--text-secondary); }
+
+/* Lazy-loaded book sections & bottom-of-content sentinel */
+.book-section {
+  display: block;
+}
+
+.lazy-sentinel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 0;
+  min-height: 60px;
+}
+
+.lazy-sentinel .spinner {
+  margin: 0;
+}
+

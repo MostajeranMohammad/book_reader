@@ -1,24 +1,17 @@
-{% extends "base.html" %}
-
-{% block title %}{{ book.title }} - مطالعه کتاب{% endblock %}
-
-{% block book_id %}{{ book.id }}{% endblock %}
-
-{% block navbar %}
+{% extends "base.html" %} {% block title %}{{ book.title }} - مطالعه کتاب{%
+endblock %} {% block book_id %}{{ book.id }}{% endblock %} {% block navbar %}
 <nav class="reader-navbar">
   <div class="reader-toolbar">
-    
     <!-- Title & Navigation -->
     <div class="reader-title-area">
-      <a href="/" class="icon-btn" title="بازگشت به کتابخانه">
-        ➜ کتابخانه
-      </a>
-      <div class="reader-book-title" title="{{ book.title }}">{{ book.title }}</div>
+      <a href="/" class="icon-btn" title="بازگشت به کتابخانه"> ➜ کتابخانه </a>
+      <div class="reader-book-title" title="{{ book.title }}">
+        {{ book.title }}
+      </div>
     </div>
 
     <!-- Reader Controls -->
     <div class="reader-controls">
-      
       <!-- Bookmark Button -->
       <button class="icon-btn" id="btnAddBookmark" title="افزودن نشانک">
         🔖 نشانک
@@ -26,8 +19,12 @@
 
       <!-- Font Size Controls -->
       <div class="control-group">
-        <button class="icon-btn" id="btnFontIncrease" title="افزایش اندازه قلم">A+</button>
-        <button class="icon-btn" id="btnFontDecrease" title="کاهش اندازه قلم">A-</button>
+        <button class="icon-btn" id="btnFontIncrease" title="افزایش اندازه قلم">
+          A+
+        </button>
+        <button class="icon-btn" id="btnFontDecrease" title="کاهش اندازه قلم">
+          A-
+        </button>
       </div>
 
       <!-- Font Selector -->
@@ -56,12 +53,19 @@
     <div class="scroll-progress-bar" id="scrollProgressBar"></div>
   </div>
 </nav>
-{% endblock %}
-
-{% block content %}
+{% endblock %} {% block content %}
 <div class="reader-wrapper rtl-reader" id="readerContent">
-  <!-- Raw HTML rendered content directly inside clean reading column -->
-  {{ book.content_html | safe }}
+  <!-- First section is rendered server-side for a fast first paint; the rest
+       of the book is fetched lazily as the reader scrolls, so the browser
+       never has to hold the entire book's HTML in memory at once. -->
+  {% if first_section %}
+  <section class="book-section" data-section-id="{{ first_section.id }}">
+    {{ first_section.html | safe }}
+  </section>
+  {% endif %}
+  <div class="lazy-sentinel" id="lazySentinel">
+    <div class="spinner"></div>
+  </div>
 </div>
 
 <!-- Drawer Sidebar for Table of Contents & Bookmarks -->
@@ -79,10 +83,11 @@
     </div>
   </div>
 </div>
-{% endblock %}
-
-{% block extra_scripts %}
+{% endblock %} {% block extra_scripts %}
 <script>
+  window.BOOK_ID = {{ book.id | tojson }};
+  window.BOOK_TOC = {{ book.toc | tojson }};
+  window.BOOK_SECTION_ORDER = {{ book.section_order | tojson }};
   window.BOOK_BOOKMARKS = {{ book.bookmarks | tojson }};
 </script>
 <script src="/static/js/reader.js"></script>

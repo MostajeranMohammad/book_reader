@@ -1,10 +1,12 @@
 import sys
 import uvicorn
 
+from app.config import APP_HOST, APP_PORT, APP_RELOAD
+
 # Ensure UTF-8 output encoding for Windows console
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 
 if __name__ == "__main__":
-    print("Launching Persian Technical PDF Reader on http://localhost:8000")
-    uvicorn.run("app.main:app", host="127.0.0.1", port=8000, reload=True)
+    print(f"Launching Persian Technical PDF Reader on http://{APP_HOST}:{APP_PORT}")
+    uvicorn.run("app.main:app", host=APP_HOST, port=APP_PORT, reload=APP_RELOAD)

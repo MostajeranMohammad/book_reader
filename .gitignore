@@ -38,3 +38,5 @@ data/books/*
 
 app/static/books/*
 !app/static/books/.gitkeep
+pdf_queue/*
+!pdf_queue/.gitkeep
