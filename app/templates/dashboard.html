@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}کتابخانه و تبدیل PDF - کتاب‌خوان فارسی{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+  
+  <!-- Hero Header -->
+  <div class="hero-section">
+    <h1 class="hero-title">ترجمه و کتاب‌خوان هوشمند کتاب‌های فنی</h1>
+    <p class="hero-subtitle">تبدیل کتاب‌های PDF انگلیسی به کتاب‌خوان فارسی با ساختار دقیق، جداول و کدها</p>
+  </div>
+
+  <!-- PDF Upload Dropzone -->
+  <div class="upload-card" id="uploadCard">
+    <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+    </svg>
+    <div class="upload-title">فایل PDF کتاب فنی خود را اینجا رها کنید</div>
+    <div class="upload-hint">یا برای انتخاب فایل کلیک کنید (فرمت PDF)</div>
+    <input type="file" id="fileInput" class="file-input" accept=".pdf">
+  </div>
+
+  <!-- Real-time Progress Bar Box (Hidden by default) -->
+  <div class="progress-card" id="progressCard" style="display: none;">
+    <div class="progress-header">
+      <div class="progress-title">در حال پردازش و ترجمه کتاب...</div>
+      <div class="progress-percentage" id="progressPercentage">0%</div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-bar-fill" id="progressBarFill"></div>
+    </div>
+    <div class="progress-stage" id="progressStage">
+      <div class="spinner"></div>
+      <span>شروع استخراج متن و تصاویر...</span>
+    </div>
+  </div>
+
+  <!-- Processed Books Grid -->
+  <div class="books-section">
+    <h2 class="books-section-title">کتاب‌های پردازش شده</h2>
+    <div class="books-grid" id="booksGrid">
+      {% if books and books|length > 0 %}
+        {% for book in books %}
+        <div class="book-card">
+          <div>
+            <div class="book-icon-wrapper">
+              📖
+            </div>
+            <h3 class="book-card-title" title="{{ book.title }}">{{ book.title }}</h3>
+            <div class="book-card-meta">
+              <span>📄 {{ book.total_pages }} صفحه</span>
+              <span>📌 {{ book.bookmarks_count }} نشانک</span>
+            </div>
+          </div>
+          <div class="book-card-actions">
+            <a href="/reader/{{ book.id }}" class="btn btn-primary">
+              مطالعه کتاب
+            </a>
+            <button class="btn btn-danger btn-delete-book" data-book-id="{{ book.id }}" data-book-title="{{ book.title }}" title="حذف کتاب">
+              🗑️
+            </button>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="empty-state">
+          <h3>هنوز هیچ کتابی پردازش نشده است</h3>
+          <p>با آپلود یک فایل PDF نخستین کتاب خود را ترجمه و مطالعه کنید.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

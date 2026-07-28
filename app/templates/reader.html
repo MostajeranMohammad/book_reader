@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }} - مطالعه کتاب{% endblock %}
+
+{% block book_id %}{{ book.id }}{% endblock %}
+
+{% block navbar %}
+<nav class="reader-navbar">
+  <div class="reader-toolbar">
+    
+    <!-- Title & Navigation -->
+    <div class="reader-title-area">
+      <a href="/" class="icon-btn" title="بازگشت به کتابخانه">
+        ➜ کتابخانه
+      </a>
+      <div class="reader-book-title" title="{{ book.title }}">{{ book.title }}</div>
+    </div>
+
+    <!-- Reader Controls -->
+    <div class="reader-controls">
+      
+      <!-- Bookmark Button -->
+      <button class="icon-btn" id="btnAddBookmark" title="افزودن نشانک">
+        🔖 نشانک
+      </button>
+
+      <!-- Font Size Controls -->
+      <div class="control-group">
+        <button class="icon-btn" id="btnFontIncrease" title="افزایش اندازه قلم">A+</button>
+        <button class="icon-btn" id="btnFontDecrease" title="کاهش اندازه قلم">A-</button>
+      </div>
+
+      <!-- Font Selector -->
+      <select class="select-control" id="fontSelect" title="تغییر فونت">
+        <option value="font-vazir">فونت وزیرمتن</option>
+        <option value="font-iransans">فونت ایران‌سنس</option>
+        <option value="font-system">فونت سیستم</option>
+      </select>
+
+      <!-- Theme Selector -->
+      <select class="select-control" id="themeSelect" title="پوسته مطالعه">
+        <option value="light">☀️ روشن</option>
+        <option value="sepia">📜 سپیا (کاغذ)</option>
+        <option value="dark">🌙 تاریک</option>
+      </select>
+
+      <!-- Drawer (TOC / Bookmarks) Toggle -->
+      <button class="icon-btn" id="btnToggleDrawer" title="فهرست و نشانک‌ها">
+        ☰ فهرست
+      </button>
+    </div>
+  </div>
+
+  <!-- Sticky Scroll Progress Indicator -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="reader-wrapper rtl-reader" id="readerContent">
+  <!-- Raw HTML rendered content directly inside clean reading column -->
+  {{ book.content_html | safe }}
+</div>
+
+<!-- Drawer Sidebar for Table of Contents & Bookmarks -->
+<div class="drawer-overlay" id="drawerOverlay">
+  <div class="drawer-panel">
+    <div class="drawer-header">
+      <div class="control-group">
+        <button class="icon-btn active" id="tabToc">فهرست سرفصل‌ها</button>
+        <button class="icon-btn" id="tabBookmarks">نشانک‌های من</button>
+      </div>
+      <button class="icon-btn" id="btnCloseDrawer">✕</button>
+    </div>
+    <div class="drawer-content" id="drawerContentArea">
+      <!-- Dynamically filled by JS -->
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  window.BOOK_BOOKMARKS = {{ book.bookmarks | tojson }};
+</script>
+<script src="/static/js/reader.js"></script>
+{% endblock %}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}کتاب‌خوان تخصصی فارسی{% endblock %}</title>
+
+  <link rel="stylesheet" href="/static/css/style.css">
+  {% block extra_head %}{% endblock %}
+</head>
+<body data-book-id="{% block book_id %}{% endblock %}">
+
+  {% block navbar %}
+  <nav class="app-navbar">
+    <div class="nav-container">
+      <a href="/" class="brand-logo">
+        <div class="logo-icon">📚</div>
+        <span>کتاب‌خوان تخصصی فارسی</span>
+      </a>
+      {% block nav_actions %}{% endblock %}
+    </div>
+  </nav>
+  {% endblock %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

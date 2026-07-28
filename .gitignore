@@ -1,0 +1,40 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Environments & Local Secrets
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Unit test & coverage outputs
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary data, logs & runtime uploads/cache
+*.log
+
+data/temp/*
+!data/temp/.gitkeep
+
+data/books/*
+!data/books/.gitkeep
+!data/books/book_test_sample.json
+
+app/static/books/*
+!app/static/books/.gitkeep
